@@ -1,0 +1,119 @@
+:root { --kart: #2b6fe0; --ink: #141a3c; --night: #1b2350; --paper: #fff; --sun: #ffd83a; }
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overscroll-behavior: none; }
+body {
+  background: var(--night); color: var(--paper);
+  font: 700 17px/1.3 "Roboto", "Segoe UI", system-ui, sans-serif;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+button, input { font: inherit; color: inherit; border: 0; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+main, #turn, #lost { display: none; }
+.big {
+  background: var(--sun); color: var(--ink); font-size: 22px; font-weight: 900;
+  border-radius: 14px; padding: 14px 26px; box-shadow: 0 5px 0 #b98a00;
+}
+.big:active { transform: translateY(4px); box-shadow: 0 1px 0 #b98a00; }
+.big:disabled { background: #7d84a8; box-shadow: 0 5px 0 #565c7c; }
+
+/* Join form */
+[data-view="join"] #join { display: grid; place-content: center; min-height: 100%; padding: 20px; overflow: auto; }
+#join h1 { font-size: 34px; font-weight: 900; font-style: italic; text-shadow: 0 4px 0 var(--ink); margin-bottom: 14px; }
+#form { display: grid; gap: 12px; width: min(420px, 88vw); }
+#name { background: var(--paper); color: var(--ink); border-radius: 12px; padding: 12px 14px; font-size: 20px; width: 100%; user-select: text; -webkit-user-select: text; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+legend { padding: 0 0 8px; }
+#colors { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
+#colors button { aspect-ratio: 1; min-width: 0; padding: 0; border-radius: 10px; background: var(--c); border: 4px solid transparent; }
+#colors button[aria-pressed="true"] { border-color: var(--paper); }
+#colors button:disabled { opacity: .2; }
+/* Karts, between races */
+#kartRow { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+#kartRow button { min-width: 0; display: grid; justify-items: center; align-content: center; padding: 3px 2px 5px; border-radius: 10px; background: rgb(255 255 255 / .14); line-height: 1.15; font-size: 13px; }
+#kartRow button[aria-pressed="true"] { background: #fff; color: var(--ink); }
+#kartRow canvas { width: min(100%, 72px); }
+#kartRow b { font-weight: 900; }
+#take { padding: 10px; border-radius: 10px; background: rgb(255 255 255 / .2); font-size: 15px; }
+#note { min-height: 1.3em; color: var(--sun); }
+
+/* Controller: the whole phone takes the kart's colour */
+[data-view="pad"] #pad { display: block; position: fixed; inset: 0; touch-action: none; overflow: hidden; background: var(--kart); }
+#stick { position: absolute; inset: 0 52% 0 0; touch-action: none; }
+#base {
+  position: absolute; left: 50%; top: 58%; width: var(--stick); aspect-ratio: 1; margin: calc(var(--stick) / -2);
+  border-radius: 50%; background: rgb(0 0 0 / .28); border: 3px solid rgb(255 255 255 / .35);
+}
+#knob {
+  position: absolute; inset: 24%; border-radius: 50%; background: #e9ebf5;
+  box-shadow: 0 6px 0 rgb(0 0 0 / .35), inset 0 0 0 8px #c3c8dc;
+}
+.hint { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; opacity: .8; font-size: 14px; pointer-events: none; }
+.used .hint { display: none; }
+#top {
+  position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 12px;
+  padding: 8px max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));
+  background: rgb(0 0 0 / .32); font-size: 16px; height: 46px; white-space: nowrap;
+}
+#who { font-weight: 900; }
+#info { flex: 1; text-align: center; font-size: 19px; font-weight: 900; overflow: hidden; text-overflow: ellipsis; }
+#top button { background: rgb(255 255 255 / .2); border-radius: 8px; padding: 5px 11px; font-size: 14px; }
+/* Shown to the first player between races, over the joystick */
+#setup {
+  position: absolute; z-index: 2; left: max(14px, env(safe-area-inset-left)); top: 56px; width: 44vw; max-height: calc(100% - 66px);
+  display: grid; gap: 9px; padding: 10px; border-radius: 18px; background: var(--ink);
+}
+#choice, #modes, #maps { display: grid; gap: 8px; }
+#modes, #maps { grid-template-columns: 1fr 1fr; }
+#cups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+#choice #cups button { padding: 7px 2px; font-size: 13px; }
+#choice button { min-width: 0; padding: 9px 6px; border-radius: 10px; font-size: 15px; line-height: 1.15; background: rgb(255 255 255 / .14); }
+#choice button[aria-pressed="true"] { background: #fff; color: var(--ink); }
+#maps button { min-height: 10vh; font-weight: 900; text-shadow: 0 1px 3px rgb(0 0 0 / .8); box-shadow: inset 0 0 0 99px rgb(20 26 60 / .3); color: #fff !important; border: 3px solid rgb(255 255 255 / .25); filter: brightness(.62); background-origin: border-box !important; }
+#maps button[aria-pressed="true"] { border-color: #fff; filter: none; }
+#next { display: flex; gap: 8px; }
+#next:not(:has(button:not([hidden]))) { display: none; }
+#exit { flex: 0 1 36%; padding: 8px; border-radius: 14px; font-size: 15px; line-height: 1.15; background: rgb(255 255 255 / .16); }
+#exit.armed { background: #c92a20; }
+#start { flex: 1; font-size: 19px; line-height: 1.15; padding: 11px 10px; }
+/* Gas with the item button on top and drift on its left: one block, so a thumb can slide */
+#item, #brake, #gas, #drift {
+  position: absolute; display: grid; place-content: center; justify-items: center; text-align: center;
+  touch-action: none; color: #fff; font-size: 21px;
+}
+#item *, #brake *, #gas *, #drift * { pointer-events: none; }
+#pad b { font-weight: 900; }
+#pad { --stick: min(69vh, 43vw); --gas-w: 20vw; --drift-w: 13vw; --gas-h: 47vh; }
+#gas { right: 3vw; bottom: 5vh; width: var(--gas-w); height: var(--gas-h); background: #1f9d45; font-size: 26px; border-radius: 0 0 22px 0; }
+#drift { right: calc(3vw + var(--gas-w)); bottom: 5vh; width: var(--drift-w); height: var(--gas-h); background: #e07a10; border-radius: 22px 0 0 22px; }
+#drift small { font-size: 12px; font-weight: 500; }
+#item { right: 3vw; top: 56px; width: var(--gas-w); height: calc(95vh - var(--gas-h) - 56px); background: var(--ink); font-size: 14px; border-radius: 22px 22px 0 0; }
+#icon { width: min(26vh, 14vw); aspect-ratio: 1; }
+#item.ready { background: #fff; color: var(--ink); }
+#brake { right: calc(3vw + var(--gas-w) + var(--drift-w) + 2.5vw); bottom: 5vh; width: 12vw; height: 36vh; background: #c92a20; border-radius: 22px; }
+.down { filter: brightness(1.3); box-shadow: inset 0 0 0 5px rgb(255 255 255 / .75); }
+#awake { position: fixed; left: 0; top: 0; width: 2px; height: 2px; opacity: .01; pointer-events: none; }
+[hidden] { display: none !important; }
+
+#turn, #lost { position: fixed; inset: 0; z-index: 5; place-content: center; text-align: center; padding: 24px; background: var(--night); font-size: 24px; }
+[data-view="connecting"] #lost, .offline #lost { display: grid; }
+@media (orientation: portrait) {
+  [data-view="pad"] #turn { display: grid; }
+  #colors { grid-template-columns: repeat(4, 1fr); }
+}
+@media (orientation: landscape) and (max-height: 430px) {
+  #join h1 { font-size: 24px; margin-bottom: 6px; }
+  #form { width: min(560px, 88vw); gap: 7px; }
+  #name { padding: 8px 12px; }
+  #go { padding: 9px 22px; }
+}
+@media (max-height: 380px) {
+  #setup { gap: 6px; padding: 8px; }
+  #choice, #modes, #maps { gap: 6px; }
+  #choice button { padding: 6px; }
+  #kartRow canvas { width: 54px; }
+  #start { padding: 8px 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #item.spin #icon { animation: shake .12s infinite alternate; }
+  @keyframes shake { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
+}

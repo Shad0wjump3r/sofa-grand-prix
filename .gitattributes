@@ -1,0 +1,3 @@
+* text=auto
+*.bat text eol=crlf
+"app/How to play.txt" text eol=crlf

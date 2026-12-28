@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#1b2350">
+  <title>Sofa Grand Prix controller</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/pad/pad.css">
+</head>
+<body data-view="connecting">
+  <main id="join">
+    <h1>Sofa Grand Prix</h1>
+    <form id="form">
+      <label for="name">Your name</label>
+      <input id="name" maxlength="12" autocomplete="off" autocapitalize="words" enterkeyhint="done" spellcheck="false">
+      <fieldset>
+        <legend>Kart colour</legend>
+        <div id="colors"></div>
+      </fieldset>
+      <button id="go" class="big" type="submit">Join race</button>
+      <p id="note" role="status"></p>
+    </form>
+  </main>
+
+  <main id="pad">
+    <div id="stick"><div id="base"><div id="knob"></div></div><span class="hint">Steer</span></div>
+    <div id="top">
+      <span id="who"></span>
+      <span id="info" role="status"></span>
+      <button id="full" type="button">Full screen</button>
+      <button id="leave" type="button">Leave</button>
+    </div>
+    <div id="setup" hidden>
+      <div id="choice" hidden>
+        <div id="modes">
+          <button type="button" data-mode="single">Single race</button>
+          <button type="button" data-mode="cup">Championship</button>
+        </div>
+        <div id="cups"></div>
+        <div id="maps"></div>
+      </div>
+      <div id="kartRow" class="karts" hidden></div>
+      <button id="take" type="button" hidden>Let me choose and start</button>
+      <div id="next">
+        <button id="start" class="big" type="button" hidden></button>
+        <button id="exit" type="button" hidden></button>
+      </div>
+    </div>
+    <div id="brake"><b>Brake</b></div>
+    <div id="block">
+      <div id="item"><canvas id="icon" width="256" height="256"></canvas><span id="itemName">Item</span></div>
+      <div id="drift"><b>Drift</b><small>hold in bends</small></div>
+      <div id="gas"><b>Gas</b></div>
+    </div>
+  </main>
+
+  <div id="turn"><p>Turn your phone sideways</p></div>
+  <div id="lost"><p id="lostText">Connecting…</p></div>
+  <script type="module" src="/pad/pad.js"></script>
+</body>
+</html>

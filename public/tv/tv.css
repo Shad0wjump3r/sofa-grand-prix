@@ -1,0 +1,8 @@
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #000; color: #fff; font: 700 4vh/1.35 "Segoe UI", Roboto, system-ui, sans-serif; }
+#video { position: fixed; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; }
+#note { position: fixed; left: 8vw; right: 8vw; top: 38vh; text-align: center; }
+#note:empty { display: none; }
+#go { position: fixed; left: 50%; bottom: 7vh; transform: translateX(-50%); font: inherit; font-weight: 900; color: #141a3c; background: #ffd83a; border: 0; border-radius: 1.6vh; padding: 1.6vh 4vh; box-shadow: 0 .6vh 0 #b98a00; }
+#go:focus { outline: .5vh solid #fff; outline-offset: .5vh; }
+[hidden] { display: none !important; }

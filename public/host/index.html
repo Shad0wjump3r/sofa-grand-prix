@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sofa Grand Prix</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/host/host.css">
+</head>
+<body data-phase="lobby">
+  <canvas id="screen"></canvas>
+  <canvas id="hud"></canvas>
+
+  <section id="lobby">
+    <header>
+      <h1>Sofa Grand Prix</h1>
+    </header>
+    <div id="joinBox">
+      <div id="qr"></div>
+      <div>
+        <h2>Join with your phone</h2>
+        <p>Scan the code, or open this address on the same Wi-Fi:</p>
+        <p id="url"></p>
+        <div id="others"></div>
+        <p id="tv" hidden></p>
+      </div>
+    </div>
+    <div id="choice">
+      <div id="modes">
+        <button type="button" data-mode="single">Single race</button>
+        <button type="button" data-mode="cup">Championship</button>
+      </div>
+      <div id="cups"></div>
+      <div id="maps"></div>
+      <div id="karts"></div>
+      <p id="modeNote"></p>
+    </div>
+    <ol id="cards"></ol>
+    <footer>
+      <button id="start" type="button">Start race</button>
+      <p><kbd>Arrows</kbd> choose <kbd>K</kbd> play with keyboard <kbd>M</kbd> <span data-sound="music"></span> <kbd>N</kbd> <span data-sound="engine"></span> <kbd>F11</kbd> window <kbd>Esc</kbd> menu</p>
+    </footer>
+  </section>
+
+  <dialog id="menu">
+    <h2>Paused</h2>
+    <button id="resume" type="button">Continue</button>
+    <button id="music" class="quiet" data-sound="music" type="button"></button>
+    <button id="engine" class="quiet" data-sound="engine" type="button"></button>
+    <button id="toLobby" type="button">Back to lobby</button>
+    <button id="quit" type="button">Quit game</button>
+    <div id="support">
+      <img src="/host/support.svg" alt="">
+      <p>Enjoying the game?<br>Support it with PayPal:<br><b>paypal.me/Shad0wjump3r</b></p>
+    </div>
+  </dialog>
+  <p id="toast" role="status"></p>
+  <p id="lost" hidden>Reconnecting…</p>
+  <script type="module" src="/host/main.js"></script>
+</body>
+</html>

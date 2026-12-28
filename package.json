@@ -1,0 +1,29 @@
+{
+  "name": "sofa-grand-prix",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Split-screen kart racing as a desktop app, with phones as controllers",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"tests/*.test.js\"",
+    "build": "node app/build.js"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "three": "^0.188.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.2"
+  },
+  "productName": "Sofa Grand Prix",
+  "main": "app/main.js",
+  "author": "Shad0wjump3r",
+  "license": "GPL-3.0-only",
+  "repository": "github:Shad0wjump3r/sofa-grand-prix"
+}

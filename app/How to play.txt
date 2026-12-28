@@ -1,0 +1,39 @@
+SOFA GRAND PRIX
+Split-screen kart racing for 1 to 4 players. Your phones are the controllers.
+
+START
+1. Unpack the whole zip file, then start "Sofa Grand Prix.exe".
+2. If Windows shows a blue "Windows protected your PC" window, click "More info", then "Run anyway". It appears because the game is still new.
+   If Windows says that Smart App Control blocked the game, there is no such button. Please write to us on the page where you got the game.
+3. If Windows asks about network access, allow it. Phones cannot join without it. The question can hide behind the game: press F11 to look.
+4. Connect the phones to the same Wi-Fi as the PC and scan the code on the screen with the camera.
+5. Enter a name, pick a colour and tap "Join race". The first player picks the map and starts.
+
+ON THE PHONE
+Steer        Thumb anywhere on the left half
+Gas          Green button
+Drift        Slide from Gas to Drift and hold it through a bend. Blue, then orange sparks: let go for a boost.
+Item         Slide up from Gas to Item
+Brake        Red button, also drives backwards
+Rocket start Press Gas just before "GO!"
+
+ON THE PC
+Press K in the lobby to play with the keyboard: arrows steer and drive, X drifts, Space uses the item.
+F11 leaves fullscreen, Esc opens the menu, M switches the music, N changes the engine sound.
+
+ON A TV
+Open the address from the lobby that ends in /tv in the TV's web browser, or connect the TV with an HDMI cable.
+
+A PHONE CANNOT OPEN THE PAGE
+- Is it on the same Wi-Fi? Mobile data and guest Wi-Fi do not work.
+- The lobby may list more than one address. Click another one to change the code.
+- Allow the game in the Windows firewall for private and public networks.
+
+SUPPORT THE GAME
+The game is free. If you enjoy it, you can support it: https://paypal.me/Shad0wjump3r
+
+FREE SOFTWARE
+You may use, change and share this game under the GNU General Public License, version 3. It comes without any warranty. The source code is at
+https://github.com/Shad0wjump3r/sofa-grand-prix
+
+The game needs no account and no internet connection, and sends no data to anyone. The players' names stay on your devices.
